@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Assist Pro - Triage System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container" id="halamanUtama">
+        <div class="logo-medis">🌿</div>
+        <h2>Medical Assist</h2>
+        <div class="subtitle">Sistem Pakar Triage (Penilaian Keparahan)</div>
+        
+        <select id="pilihanGejala">
+            <option value="" disabled selected>-- Pilih Kategori Gejala Anda --</option>
+            <option value="demam">🌡️ Demam / Panas Tubuh</option>
+            <option value="batuk_flu">🤧 Batuk, Pilek / Flu</option>
+            <option value="perut">🤢 Penyakit Pencernaan / Lambung</option>
+            <option value="diare">🚽 Diare / Mencret</option>
+            <option value="kepala">🤕 Sakit Kepala / Pusing</option>
+            <option value="kulit">🩹 Gatal-gatal / Ruam Kulit</option>
+            <option value="gigi">🦷 Sakit Gigi / Gusi</option>
+            <option value="sendi">🦵 Nyeri Sendi / Otot</option>
+            <option value="diabetes">🩸 Gejala Diabetes / Gula Darah</option>
+        </select>
+        
+        <div id="pesanError">⚠️ Silakan pilih kategori gejala Anda terlebih dahulu!</div>
+
+        <button id="btnMulai" onclick="mulaiKonsultasi()">Mulai Konsultasi</button>
+
+        <div id="areaPertanyaan"></div>
+        
+        <button id="btnDiagnosis" style="display: none;" onclick="hitungDiagnosis()">Lihat Hasil Analisis</button>
+        <button id="btnKembali" class="btn-sekunder" style="display: none;" onclick="kembaliAwal()">Kembali</button>
+
+        <div class="disclaimer-box">
+            <strong>⚠️ PERHATIAN:</strong><br>
+            Aplikasi ini menggunakan metode <i>Decision Tree</i>. Hasil <b>bukanlah diagnosis pasti</b>.
+        </div>
+    </div>
+
+    <div id="jendelaHasil" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-top: 0; color: #2e7d32;">HASIL PENILAIAN</h3>
+            <div class="progress-container">
+                <div class="circular-progress" id="lingkaranProgress">
+                    <span class="progress-value" id="hasilPersen">0%</span>
+                </div>
+            </div>
+            <div class="nama-penyakit" id="hasilPenyakit">Nama Penyakit</div>
+            <div class="tingkat-keparahan" id="hasilTingkat">Tingkat Keparahan</div>
+            <div class="teks-saran" id="hasilSaran">Saran...</div>
+            <button class="btn-sekunder" onclick="tutupModal()">Tutup Hasil</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
